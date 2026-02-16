@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Clash+Display:wght@600;700&family=Satoshi:wght@400;500;700&display=swap');
+
+.event-page {
+    min-height: 100vh;
+    background: #000;
+    color: white;
+}
+
+.back-button {
+    position: fixed;
+    top: 2rem;
+    left: 2rem;
+    z-index: 100;
+    padding: 0.75rem 1.5rem;
+    font-family: 'Satoshi', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: white;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 0.5px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.back-button:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateX(-5px);
+}
+
+.event-hero {
+    position: relative;
+    height: 60vh;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: blur(8px);
+}
+
+.event-hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.event-hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 800px;
+    padding: 2rem;
+}
+
+.event-page-title {
+    font-family: 'Clash Display', sans-serif;
+    font-size: 4rem;
+    font-weight: 700;
+    margin: 0 0 1rem 0;
+    color: white;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.event-page-subtitle {
+    font-family: 'Satoshi', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+}
+
+.event-details {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+}
+
+.event-section {
+    margin-bottom: 3rem;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.event-section h2 {
+    font-family: 'Clash Display', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #6366f1;
+    margin-bottom: 1.5rem;
+}
+
+.event-section p {
+    font-family: 'Satoshi', sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 1rem;
+}
+
+.event-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.event-section ul li {
+    font-family: 'Satoshi', sans-serif;
+    font-size: 1.125rem;
+    line-height: 2;
+    color: rgba(255, 255, 255, 0.8);
+    padding-left: 2rem;
+    position: relative;
+}
+
+.event-section ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: #6366f1;
+    font-weight: bold;
+}
+
+.register-event-btn {
+    display: inline-block;
+    padding: 1rem 3rem;
+    font-family: 'Satoshi', sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: white;
+    background: rgba(99, 102, 241, 0.8);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 
+        0 10px 30px rgba(99, 102, 241, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.register-event-btn:hover {
+    transform: translateY(-3px);
+    background: rgba(99, 102, 241, 0.9);
+    box-shadow: 0 15px 40px rgba(99, 102, 241, 0.6);
+}
+
+@media (max-width: 768px) {
+    .event-page-title {
+        font-size: 2.5rem;
+    }
+    
+    .event-page-subtitle {
+        font-size: 1.125rem;
+    }
+    
+    .event-details {
+        padding: 3rem 1.5rem;
+    }
+    
+    .back-button {
+        top: 1rem;
+        left: 1rem;
+    }
+}

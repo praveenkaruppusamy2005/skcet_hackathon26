@@ -1,0 +1,293 @@
+@import url('https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@400;500;700&display=swap');
+
+.about-container {
+    background: #000;
+    color: white;
+    padding: 8rem 4rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.about-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    /* Reduced gap to move description upwards */
+}
+
+.about-left {
+    position: relative;
+}
+
+.about-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    margin-top: -1rem;
+    /* Further lift */
+}
+
+.about-right {
+    padding-top: 0;
+}
+
+/* Animations removed to keep image static and text fast */
+
+.about-label {
+    font-family: 'Satoshi', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 2rem;
+    position: relative;
+    padding-left: 3rem;
+    opacity: 0;
+}
+
+.about-content.animate .about-label {
+    animation: fadeIn 1s ease-out 0.2s both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.about-label::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.about-content.animate .about-label::before {
+    animation: expandWidth 0.8s ease-out 0.4s both;
+}
+
+@keyframes expandWidth {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 2rem;
+    }
+}
+
+.about-title {
+    font-family: 'Clash Display', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0;
+    letter-spacing: -0.03em;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Remove old title-line styles */
+/* .title-line { ... } */
+
+.title-blur {
+    margin: 0 !important;
+    font-size: 3rem;
+    /* Reduced to fit better */
+    line-height: 1.1;
+    font-family: 'Clash Display', sans-serif;
+    font-weight: 700;
+}
+
+@media (min-width: 1024px) {
+    .title-blur {
+        font-size: 4rem;
+        /* Larger on big screens */
+    }
+}
+
+.about-highlight {
+    color: #3b82f6;
+    /* More standard blue */
+    display: inline-block;
+    /* text-shadow: 0 0 10px rgba(79, 158, 255, 0.5); */
+    /* BlurText might conflict with filter blur */
+}
+
+.about-right {
+    padding-left: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    /* Description bottom */
+    height: 100%;
+    padding-bottom: 1rem;
+    /* Add padding at bottom */
+}
+
+.about-description {
+    font-family: 'Satoshi', sans-serif;
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+    margin-top: -2rem;
+    /* Move up significantly */
+    text-align: justify;
+    width: 100%;
+}
+
+.about-bold {
+    font-weight: 700;
+    color: #fff;
+    position: relative;
+}
+
+.about-bold::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, #4f9eff, transparent);
+    opacity: 0.5;
+}
+
+.about-image {
+    margin-top: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    max-width: 300px;
+}
+
+.about-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 20px;
+    transform: rotate(180deg);
+}
+
+@media (max-width: 1024px) {
+    .about-container {
+        padding: 6rem 2rem;
+    }
+
+    .about-content {
+        gap: 4rem;
+    }
+
+    .about-bottom {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .about-title {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .about-title {
+        font-size: 2rem;
+    }
+
+    .about-description {
+        font-size: 1rem;
+    }
+}
+
+
+/* About Header */
+.about-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 4rem;
+    margin-bottom: 4rem;
+}
+
+.about-logo {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+}
+
+.about-nav {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.nav-button {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 0.5px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+        0 8px 32px 0 rgba(31, 38, 135, 0.37),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: 'Satoshi', sans-serif;
+}
+
+.nav-button:hover {
+    transform: translateY(-2px) scale(1.02);
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow:
+        0 12px 40px 0 rgba(31, 38, 135, 0.5),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+}
+
+.nav-button:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.nav-button-primary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-button-primary svg {
+    transition: transform 0.3s ease;
+}
+
+.nav-button-primary:hover svg {
+    transform: translateX(4px);
+}
+
+@media (max-width: 1024px) {
+    .about-header {
+        flex-direction: column;
+        gap: 2rem;
+        padding: 2rem;
+    }
+
+    .about-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}

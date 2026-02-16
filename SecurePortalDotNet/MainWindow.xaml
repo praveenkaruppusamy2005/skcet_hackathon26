@@ -1,0 +1,879 @@
+﻿<Window x:Class="SecurePortalDotNet.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        mc:Ignorable="d"
+        Title="Secure Exam Browser" Height="700" Width="1200"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        WindowState="Maximized"
+        Topmost="True"
+        AllowsTransparency="True"
+        Background="Transparent"
+        FontFamily="Segoe UI Variable Display, Segoe UI, Arial">
+    
+    <Window.Resources>
+        <!-- Enhanced Modern Gradient Button Style -->
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#4c669f" Offset="0"/>
+                        <GradientStop Color="#3b5998" Offset="0.5"/>
+                        <GradientStop Color="#192f6a" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="18,11"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#000000" 
+                                                 BlurRadius="10" 
+                                                 ShadowDepth="2" 
+                                                 Opacity="0.3"/>
+                            </Border.Effect>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#5d7bbd" Offset="0"/>
+                                            <GradientStop Color="#4c6bbb" Offset="0.5"/>
+                                            <GradientStop Color="#2a458a" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter TargetName="border" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect Color="#000000" BlurRadius="15" ShadowDepth="4" Opacity="0.4"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleX="0.98" ScaleY="0.98" CenterX="0.5" CenterY="0.5"/>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter TargetName="border" Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.6"/>
+                                <Setter TargetName="border" Property="Background" Value="#555555"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+
+
+        <!-- Enhanced Glassmorphism URL TextBox Style -->
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Background" Value="#F5F5F5"/>
+            <Setter Property="Foreground" Value="#000000"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="14,11"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="CaretBrush" Value="#000000"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="24">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#000000" 
+                                                 BlurRadius="10" 
+                                                 ShadowDepth="0" 
+                                                 Opacity="0.2"/>
+                            </Border.Effect>
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                        Padding="{TemplateBinding Padding}"
+                                        VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Icon Button Style (Transparent) -->
+        <Style x:Key="IconButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Width" Value="40"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Margin" Value="4,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="20">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F0F0F0"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.3"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Glassmorphism Action Button Style (New) -->
+        <Style x:Key="GlassActionButton" TargetType="Button">
+            <Setter Property="Background" Value="#20FFFFFF"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#60FFFFFF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="18,11"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="30"
+                                Padding="{TemplateBinding Padding}">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#000000" 
+                                                 BlurRadius="20" 
+                                                 ShadowDepth="0" 
+                                                 Opacity="0.3"/>
+                            </Border.Effect>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#35FFFFFF"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#80FFFFFF"/>
+                                <Setter TargetName="border" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect Color="#FFFFFF" BlurRadius="25" ShadowDepth="0" Opacity="0.4"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#15FFFFFF"/>
+                                <Setter TargetName="border" Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleX="0.97" ScaleY="0.97" CenterX="0.5" CenterY="0.5"/>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter TargetName="border" Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Pill Shaped Search Button Style -->
+        <Style x:Key="PillButton" TargetType="Button">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#00b09b" Offset="0"/>
+                        <GradientStop Color="#96c93d" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="20"
+                                Padding="{TemplateBinding Padding}">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#00b09b" 
+                                                 BlurRadius="8" 
+                                                 ShadowDepth="2" 
+                                                 Opacity="0.3"/>
+                            </Border.Effect>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#00cba0" Offset="0"/>
+                                            <GradientStop Color="#a7da45" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter TargetName="border" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect Color="#00b09b" BlurRadius="12" ShadowDepth="3" Opacity="0.4"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleX="0.95" ScaleY="0.95" CenterX="0.5" CenterY="0.5"/>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter TargetName="border" Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="#000000" CornerRadius="0" ClipToBounds="True" Margin="0">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <!-- Content continues... -->
+
+        <!-- Light Theme Toolbar -->
+        <Border Grid.Row="0" Background="#FFFFFF" Padding="12,8" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left: Navigation Buttons -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <!-- Back Button -->
+                    <Button Name="btnBack" 
+                            Style="{StaticResource IconButton}"
+                            IsEnabled="False"
+                            Click="BtnBack_Click"
+                            ToolTip="Back">
+                        <TextBlock Text="&#xE72B;" FontFamily="Segoe MDL2 Assets" FontSize="18" FontWeight="Bold" Foreground="#333333"/>
+                    </Button>
+
+                    <!-- Forward Button -->
+                    <Button Name="btnForward" 
+                            Style="{StaticResource IconButton}"
+                            IsEnabled="False"
+                            Click="BtnForward_Click"
+                            ToolTip="Forward">
+                        <TextBlock Text="&#xE72A;" FontFamily="Segoe MDL2 Assets" FontSize="18" FontWeight="Bold" Foreground="#333333"/>
+                    </Button>
+
+                    <!-- Reload Button -->
+                    <Button Name="btnReload" 
+                            Style="{StaticResource IconButton}"
+                            Click="BtnReload_Click"
+                            ToolTip="Reload">
+                        <TextBlock Text="&#xE72C;" FontFamily="Segoe MDL2 Assets" FontSize="18" FontWeight="Bold" Foreground="#333333"/>
+                    </Button>
+                </StackPanel>
+
+                <!-- Center: URL Bar -->
+                <Grid Grid.Column="1" Margin="16,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Lock Icon -->
+                    <TextBlock Grid.Column="1" 
+                               Text="🔒" 
+                               FontSize="16"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Left"
+                               Margin="14,0,0,2"
+                               Foreground="#555555"
+                               Panel.ZIndex="1"
+                               IsHitTestVisible="False"/>
+
+                    <!-- URL TextBox -->
+                    <TextBox Name="txtUrl" 
+                             Grid.Column="1"
+                             Style="{StaticResource ModernTextBox}"
+                             Text="https://www.google.com"
+                             Padding="38,10,12,10"
+                             KeyDown="TxtUrl_KeyDown"/>
+
+                    <!-- Go Button -->
+                    <Button Name="btnGo" 
+                            Grid.Column="2"
+                            Style="{StaticResource PillButton}"
+                            Content="GO" 
+                            Width="60"
+                            Height="40"
+                            Margin="8,0,0,0"
+                            FontWeight="Bold"
+                            Click="BtnGo_Click"/>
+                </Grid>
+
+                <!-- Right: Menu Button -->
+                <StackPanel Grid.Column="2" 
+                           Orientation="Horizontal" 
+                           HorizontalAlignment="Right"
+                           Margin="0,0,16,0">
+                    
+                    <Button Name="btnMenu"
+                            Style="{StaticResource IconButton}"
+                            ToolTip="Menu"
+                            Click="BtnMenu_Click">
+                        <TextBlock Text="⋮" FontSize="24" FontWeight="Bold" Foreground="#333333" Margin="0,-8,0,0"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+
+
+        <!-- Menu Popup (White Theme) -->
+        <Grid Name="menuPopup" Grid.Row="0" Grid.RowSpan="2" Panel.ZIndex="300" Visibility="Collapsed">
+            <!-- Transparent overlay to close on click outside -->
+            <Grid Background="Transparent" MouseDown="MenuPopup_Close_Click"/>
+            
+            <Border Width="220" 
+                    HorizontalAlignment="Right" 
+                    VerticalAlignment="Top" 
+                    Margin="0,50,16,0"
+                    Background="White"
+                    CornerRadius="12"
+                    BorderBrush="#E0E0E0"
+                    BorderThickness="1">
+                <Border.Effect>
+                    <DropShadowEffect Color="#000000" BlurRadius="20" ShadowDepth="4" Opacity="0.2"/>
+                </Border.Effect>
+                
+                <StackPanel Margin="0,8">
+                    <!-- Wifi Option -->
+                    <Button Name="btnWifiMenu" 
+                            Background="Transparent" 
+                            BorderThickness="0" 
+                            HorizontalContentAlignment="Left"
+                            Padding="16,10"
+                            Cursor="Hand"
+                            Click="BtnWifi_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <!-- Wi-Fi Icon (Segoe MDL2 Assets) -->
+                            <TextBlock Text="&#xE701;" 
+                                       FontFamily="Segoe MDL2 Assets" 
+                                       FontSize="16" 
+                                       Foreground="#555555" 
+                                       VerticalAlignment="Center" 
+                                       Margin="0,0,12,0"/>
+                            
+                            <TextBlock Text="Wi-Fi Networks" FontSize="15" FontWeight="Medium" Foreground="#333333" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}">
+                                                <ContentPresenter Margin="{TemplateBinding Padding}"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#F5F5F5"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <Separator Background="#EEEEEE" Margin="0,4"/>
+
+                    <!-- Exit Option -->
+                    <Button Name="btnExitMenu"
+                            Background="Transparent" 
+                            BorderThickness="0" 
+                            HorizontalContentAlignment="Left"
+                            Padding="16,10"
+                            Cursor="Hand"
+                            Click="Exit_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <!-- Exit Icon (Power Button) -->
+                            <TextBlock Text="&#xE7E8;" 
+                                       FontFamily="Segoe MDL2 Assets" 
+                                       FontSize="16" 
+                                       Foreground="#D32F2F" 
+                                       VerticalAlignment="Center" 
+                                       Margin="0,0,12,0"/>
+                            
+                            <TextBlock Text="Exit Portal" FontSize="15" FontWeight="Medium" Foreground="#D32F2F" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}">
+                                                <ContentPresenter Margin="{TemplateBinding Padding}"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#FFEBEE"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- WebView2 Browser & Capture Overlay -->
+        <Grid Grid.Row="1" Background="#000000">
+            <wv2:WebView2 Name="webView"/>
+            <Image Name="imgCapture" Stretch="UniformToFill" Visibility="Hidden"/>
+        </Grid>
+
+        <!-- Wi-Fi Manager Popup (Hidden by default) -->
+        <Grid Name="wifiPopup" Grid.Row="0" Grid.RowSpan="2" Panel.ZIndex="200" Visibility="Collapsed">
+            <!-- Dark Overlay -->
+            <Grid Background="Transparent" MouseDown="WifiPopup_Close_Click"/>
+            
+            <!-- Glass Dialog -->
+            <Border Width="360" Height="520"
+                    Background="White"
+                    BorderBrush="#E0E0E0"
+                    BorderThickness="1"
+                    CornerRadius="18"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    Margin="0,70,20,0">
+                <Border.Effect>
+                    <DropShadowEffect Color="#000000" BlurRadius="40" Opacity="0.2" ShadowDepth="10"/>
+                </Border.Effect>
+                
+                <Grid Margin="24">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    
+                    <!-- Header -->
+                    <DockPanel Grid.Row="0" LastChildFill="False" Margin="0,0,0,20">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Wi-Fi Networks" 
+                                       FontSize="22" 
+                                       FontWeight="Bold" 
+                                       Foreground="#111111"/>
+                            <TextBlock Text="Select a network to connect" 
+                                       FontSize="12" 
+                                       Foreground="#666666"
+                                       Margin="0,4,0,0"/>
+                        </StackPanel>
+                        <Button DockPanel.Dock="Right"
+                                Content="✕" 
+                                FontSize="16"
+                                FontWeight="Bold"
+                                Foreground="#555555"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                Click="WifiPopup_Close_Click"
+                                VerticalAlignment="Top"/>
+                    </DockPanel>
+
+                    <!-- Scan Button -->
+                    <Button Grid.Row="1"
+                            Content="Scan for Networks ⟳"
+                            HorizontalAlignment="Stretch"
+                            Height="40"
+                            Margin="0,0,0,16"
+                            Cursor="Hand"
+                            Click="BtnScanWifi_Click">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Background" Value="#111111"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="BorderThickness" Value="0"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}" CornerRadius="8">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter Property="Background" Value="#333333"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <!-- Network List -->
+                    <ListBox Name="lstWifiNetworks" 
+                             Grid.Row="2"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             Foreground="#333333"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             SelectionMode="Single"
+                             Margin="0,0,0,16"
+                             SelectionChanged="LstWifiNetworks_SelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,4">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Header Row -->
+                                    <Grid Grid.Row="0" Margin="4,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        
+                                        <!-- Signal Icon -->
+                                        <TextBlock Name="txtIcon" 
+                                                   Text="{Binding SignalIcon}" 
+                                                   FontFamily="Segoe MDL2 Assets" 
+                                                   FontSize="18" 
+                                                   Foreground="#444444" 
+                                                   VerticalAlignment="Center" 
+                                                   Margin="0,0,14,0"/>
+
+                                        <!-- Network Text -->
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock Name="txtSsid" Text="{Binding Ssid}" FontWeight="SemiBold" FontSize="15" Foreground="#111111" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Name="txtSignal" Text="{Binding SignalStrength}" FontSize="12" Foreground="#777777" Margin="0,2,0,0"/>
+                                        </StackPanel>
+
+                                        <!-- Info Icon (Only for secure) -->
+                                        <TextBlock Grid.Column="2" 
+                                                   Text="&#xE946;" 
+                                                   FontFamily="Segoe MDL2 Assets" 
+                                                   Visibility="{Binding IsSecure}"
+                                                   Foreground="#999999" 
+                                                   FontSize="14"
+                                                   VerticalAlignment="Center"/>
+                                    </Grid>
+
+                                    <!-- Expanded Action Section -->
+                                    <StackPanel x:Name="ExpandedSection" Grid.Row="1" Visibility="Collapsed" Margin="36,4,4,10">
+                                        
+                                        <!-- Password Field (Hidden if connected or open) -->
+                                        <StackPanel Name="pnlInlinePassword" Margin="0,0,0,10">
+                                            <TextBlock Text="Network Security Key" FontSize="12" Foreground="#666666" Margin="0,0,0,4"/>
+                                            <PasswordBox x:Name="txtInlinePassword"
+                                                         Height="32"
+                                                         FontSize="14"
+                                                         Padding="8,6"
+                                                         Background="#F9F9F9"
+                                                         Foreground="Black"
+                                                         BorderBrush="#E0E0E0"
+                                                         BorderThickness="1"
+                                                         CaretBrush="Black"/>
+                                        </StackPanel>
+
+                                        <!-- Connect/Disconnect Button -->
+                                        <Button x:Name="btnInlineAction"
+                                                Content="Connect"
+                                                Height="32"
+                                                HorizontalAlignment="Right"
+                                                Width="120"
+                                                FontWeight="SemiBold"
+                                                FontSize="13"
+                                                Cursor="Hand"
+                                                Click="BtnInlineAction_Click">
+                                            <Button.Style>
+                                                <Style TargetType="Button">
+                                                    <Setter Property="Background" Value="#111111"/>
+                                                    <Setter Property="Foreground" Value="White"/>
+                                                    <Setter Property="BorderThickness" Value="0"/>
+                                                    <Setter Property="Template">
+                                                        <Setter.Value>
+                                                            <ControlTemplate TargetType="Button">
+                                                                <Border Background="{TemplateBinding Background}" CornerRadius="4">
+                                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                                </Border>
+                                                                <ControlTemplate.Triggers>
+                                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                                        <Setter Property="Background" Value="#333333"/>
+                                                                    </Trigger>
+                                                                </ControlTemplate.Triggers>
+                                                            </ControlTemplate>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+                                <DataTemplate.Triggers>
+                                    <!-- Highlight Connected -->
+                                    <DataTrigger Binding="{Binding IsConnected}" Value="True">
+                                        <Setter TargetName="txtSsid" Property="Foreground" Value="#2E7D32"/>
+                                        <Setter TargetName="txtIcon" Property="Foreground" Value="#2E7D32"/>
+                                        <Setter TargetName="btnInlineAction" Property="Content" Value="Disconnect"/>
+                                        <Setter TargetName="btnInlineAction" Property="Background" Value="#EEEEEE"/>
+                                        <Setter TargetName="btnInlineAction" Property="Foreground" Value="#333333"/>
+                                        <Setter TargetName="pnlInlinePassword" Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                    
+                                    <!-- Hide Password if Not Secure -->
+                                    <DataTrigger Binding="{Binding IsSecure}" Value="Collapsed">
+                                        <Setter TargetName="pnlInlinePassword" Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+
+                                    <!-- Show Expanded Content When Selected -->
+                                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type ListBoxItem}}, Path=IsSelected}" Value="True">
+                                        <Setter TargetName="ExpandedSection" Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                        <ListBox.Resources>
+                            <!-- Custom ScrollBar Style -->
+                            <Style x:Key="ChromeScrollBar" TargetType="{x:Type ScrollBar}">
+                                <Setter Property="Stylus.IsPressAndHoldEnabled" Value="false"/>
+                                <Setter Property="Stylus.IsFlicksEnabled" Value="false"/>
+                                <Setter Property="Width" Value="10"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="{x:Type ScrollBar}">
+                                            <Grid x:Name="Bg" SnapsToDevicePixels="true">
+                                                <Track x:Name="PART_Track" IsDirectionReversed="true">
+                                                    <Track.DecreaseRepeatButton>
+                                                        <RepeatButton Command="{x:Static ScrollBar.LineUpCommand}" Opacity="0" Height="0"/>
+                                                    </Track.DecreaseRepeatButton>
+                                                    <Track.IncreaseRepeatButton>
+                                                        <RepeatButton Command="{x:Static ScrollBar.LineDownCommand}" Opacity="0" Height="0"/>
+                                                    </Track.IncreaseRepeatButton>
+                                                    <Track.Thumb>
+                                                        <Thumb>
+                                                            <Thumb.Template>
+                                                                <ControlTemplate TargetType="{x:Type Thumb}">
+                                                                    <Border x:Name="thumb" 
+                                                                            Background="#E0E0E0" 
+                                                                            CornerRadius="5" 
+                                                                            Width="6" 
+                                                                            HorizontalAlignment="Center"
+                                                                            Margin="0,2"/>
+                                                                    <ControlTemplate.Triggers>
+                                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                                            <Setter TargetName="thumb" Property="Background" Value="#BDBDBD"/>
+                                                                        </Trigger>
+                                                                        <Trigger Property="IsDragging" Value="True">
+                                                                            <Setter TargetName="thumb" Property="Background" Value="#9E9E9E"/>
+                                                                        </Trigger>
+                                                                    </ControlTemplate.Triggers>
+                                                                </ControlTemplate>
+                                                            </Thumb.Template>
+                                                        </Thumb>
+                                                    </Track.Thumb>
+                                                </Track>
+                                            </Grid>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+
+                            <!-- Custom ScrollViewer Style -->
+                            <Style TargetType="{x:Type ScrollViewer}">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="{x:Type ScrollViewer}">
+                                            <Grid x:Name="Grid" Background="{TemplateBinding Background}">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="*"/>
+                                                    <RowDefinition Height="Auto"/>
+                                                </Grid.RowDefinitions>
+                                                <ScrollContentPresenter x:Name="PART_ScrollContentPresenter" CanContentScroll="{TemplateBinding CanContentScroll}" CanHorizontallyScroll="False" Grid.Column="0" Grid.Row="0" Margin="{TemplateBinding Padding}"/>
+                                                <ScrollBar x:Name="PART_VerticalScrollBar" AutomationProperties.AutomationId="VerticalScrollBar" Cursor="Arrow" Grid.Column="1" Maximum="{TemplateBinding ScrollableHeight}" Minimum="0" Grid.Row="0" Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}" Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" ViewportSize="{TemplateBinding ViewportHeight}" Style="{StaticResource ChromeScrollBar}"/>
+                                            </Grid>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+
+                            <!-- ListBox Item Style -->
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Padding" Value="12,10"/>
+                                <Setter Property="Margin" Value="0,4"/>
+                                <Setter Property="Background" Value="#FAFAFA"/>
+                                <Setter Property="BorderBrush" Value="Transparent"/>
+                                <Setter Property="BorderThickness" Value="1"/>
+                                <Setter Property="Cursor" Value="Hand"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListBoxItem">
+                                            <Border Background="{TemplateBinding Background}" 
+                                                    BorderBrush="{TemplateBinding BorderBrush}" 
+                                                    BorderThickness="{TemplateBinding BorderThickness}" 
+                                                    CornerRadius="8">
+                                                <ContentPresenter Margin="{TemplateBinding Padding}"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="#F0F0F0"/>
+                                        <Setter Property="BorderBrush" Value="#DDDDDD"/>
+                                    </Trigger>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#F5F5F5"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ListBox.Resources>
+                    </ListBox>
+
+
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Start Panel Overlay with Live Background -->
+        <Grid Name="startPanel" Grid.Row="0" Grid.RowSpan="2" Panel.ZIndex="100">
+             <Grid.Background>
+                <ImageBrush ImageSource="Assets/Astro Gradients [FREE DOWNLOAD] - Fabian Rosholm.jpg" Stretch="UniformToFill"/>
+            </Grid.Background>
+            
+            <!-- Animated Gradient Overlay for Depth -->
+            <Grid>
+                <Grid.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1" Opacity="0.6">
+                        <GradientStop Color="#CC000000" Offset="0"/>
+                        <GradientStop Color="#40000000" Offset="0.5"/>
+                        <GradientStop Color="#CC000000" Offset="1"/>
+                    </LinearGradientBrush>
+                </Grid.Background>
+            </Grid>
+
+            <!-- Top Left Logo -->
+            <Image Source="Assets/SKI-Coimbatore-Logo.webp" 
+                   VerticalAlignment="Top" 
+                   HorizontalAlignment="Left" 
+                   Height="50"
+                   Margin="40,30,0,0" 
+                   Panel.ZIndex="10">
+                <Image.Effect>
+                    <DropShadowEffect Color="Black" BlurRadius="10" ShadowDepth="2" Opacity="0.5"/>
+                </Image.Effect>
+            </Image>
+
+            <!-- Center Content -->
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <!-- Live Time Display -->
+                <TextBlock Name="txtLocalTime" 
+                           Text="12:00 PM" 
+                           FontSize="110" 
+                           FontWeight="Thin" 
+                           Foreground="White" 
+                           HorizontalAlignment="Center" 
+                           Margin="0,0,0,5">
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="Black" BlurRadius="30" ShadowDepth="0" Opacity="0.6"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+                
+                <!-- Date Display -->
+                <TextBlock Name="txtLocalDate"
+                           Text="Loading Date..."
+                           FontSize="24"
+                           Foreground="#DDDDDD"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,60"/>
+
+                <Button Name="btnStartExam"
+                        Content="Launch Portal"
+                        Width="220"
+                        Height="60"
+                        Foreground="White"
+                        FontSize="18"
+                        FontWeight="SemiBold"
+                        Cursor="Hand"
+                        Click="StartExam_Click">
+                    <Button.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform/>
+                            <TranslateTransform/>
+                        </TransformGroup>
+                    </Button.RenderTransform>
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource GlassActionButton}">
+                            <Setter Property="Opacity" Value="0"/> <!-- Hidden initially for animation -->
+                            <Style.Triggers>
+                                <EventTrigger RoutedEvent="Loaded">
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:1.2" BeginTime="0:0:0.3"/>
+                                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.Y)" From="30" To="0" Duration="0:0:1.2" BeginTime="0:0:0.3" DecelerationRatio="0.5"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </EventTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </StackPanel>
+                
+                <!-- Status Text (Hidden by default) -->
+                <TextBlock Name="txtStatus" 
+                           Grid.Row="1"
+                           Text="" 
+                           HorizontalAlignment="Center" 
+                           VerticalAlignment="Bottom"
+                           Margin="0,0,0,60" 
+                           FontSize="14" 
+                           Foreground="#FFFFFF"/>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
